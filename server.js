@@ -25,7 +25,10 @@ app.post("/emit-slot-update", (req, res) => {
 
   res.status(200).send("Broadcasted");
 });
-
+app.post("/emit-reset-all", (req, res) => {
+  io.emit("reset-all");
+  res.send("Reset event emitted");
+});
 io.on("connection", (socket) => {
   console.log("Client connected:", socket.id);
 
@@ -39,3 +42,4 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
   console.log("Socket server running on port", PORT);
 });
+
